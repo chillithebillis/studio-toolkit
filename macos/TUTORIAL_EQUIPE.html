@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Toolkit — Tutorial da Equipe (macOS)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #111827;
+    color: #e5e7eb;
+    line-height: 1.6;
+  }
+
+  /* ── Open-in-browser banner ── */
+  .open-banner {
+    background: #1c2a1c;
+    border-bottom: 2px solid #4caf50;
+    padding: 12px 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: .9em;
+  }
+  .open-banner .icon { font-size: 1.4em; }
+  .open-banner strong { color: #4caf50; }
+  .open-banner span { color: #86a886; }
+  .open-banner code {
+    background: #0d1f0d;
+    color: #a8d5a8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: .9em;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+    padding: 48px 60px;
+    border-bottom: 2px solid #e94560;
+  }
+  header h1 {
+    font-size: 2em;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: .02em;
+  }
+  header h1 span { color: #e94560; }
+  header p {
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 1.05em;
+    max-width: 600px;
+  }
+  .req-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: .88em;
+    color: #60a5fa;
+  }
+  .req-badge a { color: #93c5fd; }
+  .platform-badge {
+    display: inline-block;
+    background: #1e293b;
+    border: 1px solid #4caf50;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .8em;
+    color: #4caf50;
+    margin-top: 14px;
+    letter-spacing: .05em;
+  }
+
+  /* ── Flow ── */
+  .flow-section {
+    background: #0d1117;
+    padding: 36px 60px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .flow-section h2 {
+    font-size: .78em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #475569;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .flow-step {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: .9em;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    white-space: nowrap;
+  }
+  .flow-step .num {
+    display: inline-block;
+    background: #e94560;
+    color: white;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    text-align: center;
+    line-height: 20px;
+    font-size: .75em;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .flow-arrow {
+    color: #334155;
+    font-size: 1.4em;
+    padding: 0 4px;
+  }
+
+  /* ── Tools ── */
+  .tools-section { padding: 40px 60px 60px; }
+  .tools-section > h2 {
+    font-size: .78em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #475569;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .tool-card {
+    background: #1e293b;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #334155;
+  }
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 28px;
+    border-bottom: 1px solid #334155;
+  }
+  .tool-icon {
+    font-size: 1.8em;
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .tool-title { flex: 1; }
+  .tool-title h3 { font-size: 1.05em; font-weight: 700; color: #f1f5f9; }
+  .tool-title p { font-size: .85em; color: #64748b; margin-top: 2px; }
+  .tool-file {
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: .82em;
+    background: #0f172a;
+    color: #60a5fa;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid #1e3a5f;
+    white-space: nowrap;
+  }
+  .tool-body { padding: 24px 28px; }
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: .95em;
+    color: #cbd5e1;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: #0f3460;
+    color: #93c5fd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8em;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .steps li strong { color: #e2e8f0; }
+  .steps li code {
+    font-family: 'SF Mono', 'Menlo', monospace;
+    background: #0f172a;
+    color: #f472b6;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+  }
+  .tip {
+    margin-top: 16px;
+    background: #0f172a;
+    border-left: 3px solid #0ea5e9;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: .88em;
+    color: #7dd3fc;
+  }
+  .tip strong { color: #38bdf8; }
+
+  /* ── Config section ── */
+  .config-section {
+    background: #0d1117;
+    padding: 36px 60px;
+    border-top: 1px solid #1e293b;
+  }
+  .config-section h2 {
+    font-size: .78em; font-weight: 700;
+    letter-spacing: .12em; color: #475569;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .config-card {
+    background: #1e293b; border-radius: 10px;
+    padding: 20px; border: 1px solid #334155;
+  }
+  .config-card h4 {
+    font-size: .9em; color: #93c5fd; margin-bottom: 6px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+  .config-card p { font-size: .85em; color: #64748b; margin-bottom: 10px; }
+  .config-card ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .config-card ul li {
+    font-size: .83em; color: #94a3b8;
+    padding-left: 12px; position: relative;
+  }
+  .config-card ul li::before { content: '→'; position: absolute; left: 0; color: #475569; }
+
+  /* ── Install / Run ── */
+  .install-section { padding: 36px 60px; border-top: 1px solid #1e293b; }
+  .install-section h2 {
+    font-size: .78em; font-weight: 700;
+    letter-spacing: .12em; color: #475569;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .code-block {
+    background: #0d1117; border: 1px solid #1e293b;
+    border-radius: 8px; padding: 18px 22px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: .9em; color: #a5f3fc;
+    white-space: pre; overflow-x: auto; margin-bottom: 20px;
+  }
+  .code-block .comment { color: #475569; }
+  .code-block .cmd { color: #86efac; }
+  .code-block .section { color: #fbbf24; font-weight: bold; }
+
+  /* ── Compile section ── */
+  .compile-section {
+    padding: 36px 60px;
+    background: #0d1117;
+    border-top: 1px solid #1e293b;
+  }
+  .compile-section h2 {
+    font-size: .78em; font-weight: 700;
+    letter-spacing: .12em; color: #475569;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .compile-section .subtitle { font-size: .9em; color: #475569; margin-bottom: 24px; }
+  .compile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .compile-card {
+    background: #1e293b; border-radius: 10px;
+    padding: 18px 20px; border: 1px solid #334155;
+  }
+  .compile-card .tool-label {
+    font-size: .78em; color: #64748b;
+    text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px;
+  }
+  .compile-card code {
+    display: block;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: .82em; color: #86efac;
+    background: #0f172a; padding: 8px 12px;
+    border-radius: 6px; word-break: break-all;
+  }
+  .compile-note {
+    background: #1a2a0d; border: 1px solid #2d4a1a;
+    border-radius: 8px; padding: 16px 20px;
+    font-size: .88em; color: #86a886;
+  }
+  .compile-note strong { color: #4caf50; }
+
+  /* ── Security section ── */
+  .security-section { padding: 36px 60px; border-top: 1px solid #1e293b; }
+  .security-section h2 {
+    font-size: .78em; font-weight: 700;
+    letter-spacing: .12em; color: #475569;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .security-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sec-card {
+    background: #0d1f0d; border-radius: 10px;
+    padding: 18px; border: 1px solid #1a3a1a; text-align: center;
+  }
+  .sec-card .sec-icon { font-size: 1.8em; margin-bottom: 8px; }
+  .sec-card h4 { font-size: .88em; color: #4caf50; margin-bottom: 6px; }
+  .sec-card p { font-size: .82em; color: #4a7a4a; line-height: 1.5; }
+
+  footer {
+    padding: 20px 60px; background: #0a0f1a;
+    border-top: 2px solid #1a2a1a;
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: .82em;
+  }
+  footer .left { color: #374151; }
+  footer .right { color: #4caf50; font-size: .85em; }
+
+  @media (max-width: 700px) {
+    header, .flow-section, .tools-section,
+    .config-section, .install-section,
+    .compile-section, .security-section { padding-left: 20px; padding-right: 20px; }
+    .config-grid, .compile-grid, .security-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+    .open-banner { padding-left: 20px; padding-right: 20px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Como abrir este arquivo ──────────────────────────────────────────── -->
+<div class="open-banner">
+  <span class="icon">🌐</span>
+  <div>
+    <strong>Abra este arquivo no Safari, Chrome ou Firefox.</strong>
+    <span>Se abriu num programa errado: clique com o botão direito no arquivo
+    <code>TUTORIAL_EQUIPE.html</code> → <em>Abrir com</em> → <em>Safari</em> ou <em>Google Chrome</em>.
+    Ou use o script: <code>bash ABRIR_TUTORIAL.sh</code></span>
+  </div>
+</div>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <h1>Studio <span>Toolkit</span></h1>
+  <p>Automações práticas para o workflow da produtora. Cinco ferramentas, zero complicação.</p>
+  <div class="platform-badge">🍎 versão macOS</div>
+  <br>
+  <div class="req-badge">
+    ⚙ Requisito: <strong>Python 3.10+</strong> &nbsp;·&nbsp;
+    <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a>
+    &nbsp;·&nbsp; ou <code style="color:#93c5fd;background:#0f172a;padding:2px 8px;border-radius:4px">brew install python@3.12</code>
+  </div>
+</header>
+
+<!-- ── Fluxo recomendado ───────────────────────────────────────────────── -->
+<div class="flow-section">
+  <h2>Fluxo de uso no projeto</h2>
+  <div class="flow">
+    <div class="flow-step"><span class="num">1</span>Project Builder <br><small style="color:#64748b">cria as pastas</small></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><span class="num">2</span>Folder Watcher <br><small style="color:#64748b">classifica ingestão</small></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><span class="num">3</span>File Renamer <br><small style="color:#64748b">naming padrão</small></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><span class="num">4</span>Asset Inventory <br><small style="color:#64748b">handoff / arquivo</small></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><span class="num">5</span>Delivery Packager <br><small style="color:#64748b">entrega ao cliente</small></div>
+  </div>
+</div>
+
+<!-- ── Ferramentas ────────────────────────────────────────────────────── -->
+<div class="tools-section">
+  <h2>As ferramentas</h2>
+
+  <!-- 01 Project Builder -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">📁</div>
+      <div class="tool-title">
+        <h3>01 — Project Builder</h3>
+        <p>Cria toda a estrutura de pastas do projeto com um clique</p>
+      </div>
+      <span class="tool-file">project_builder.py</span>
+    </div>
+    <div class="tool-body">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Abra o Terminal na pasta <code>01_project_builder</code> e rode: <code>python3 project_builder.py</code></span></li>
+        <li><span class="step-num">2</span><span>Preencha os campos: <strong>Código</strong> (ex: PRJ042), <strong>Cliente</strong> (ex: NIKE), <strong>Nome do Projeto</strong></span></li>
+        <li><span class="step-num">3</span><span>Escolha o <strong>Tipo de Projeto</strong>: FILME, SOCIAL, MOTION, STILL, OOH, BRANDING, MUSIC_VIDEO, LIVE, PODCAST…</span></li>
+        <li><span class="step-num">4</span><span>Confirme a <strong>Pasta Destino</strong> onde o projeto será criado</span></li>
+        <li><span class="step-num">5</span><span>Clique <strong>✨ Criar Projeto</strong> → a estrutura aparece pronta e já abre no <strong>Finder</strong></span></li>
+      </ol>
+      <div class="tip">
+        <strong>💡 Personalizar pastas:</strong> clique em <strong>⚙ Config</strong> para abrir o <code>config.ini</code> no TextEdit ou VS Code. Adicione ou remova pastas à vontade por tipo de projeto. Não precisa reiniciar.
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 File Renamer -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">✏️</div>
+      <div class="tool-title">
+        <h3>02 — File Renamer</h3>
+        <p>Renomeação em lote com preview antes de confirmar</p>
+      </div>
+      <span class="tool-file">file_renamer.py</span>
+    </div>
+    <div class="tool-body">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Rode: <code>python3 file_renamer.py</code></span></li>
+        <li><span class="step-num">2</span><span>Clique em <strong>Browse</strong> e selecione a pasta com os arquivos a renomear</span></li>
+        <li><span class="step-num">3</span><span>No painel esquerdo, preencha os tokens: <code>{PROJETO}</code> <code>{CLIENTE}</code> <code>{CENA}</code> <code>{DESC}</code> etc.</span></li>
+        <li><span class="step-num">4</span><span>A tabela mostra em tempo real: <strong>nome original → nome novo</strong>. Confira antes de aplicar</span></li>
+        <li><span class="step-num">5</span><span>Clique <strong>✔ Renomear Tudo</strong> e confirme</span></li>
+      </ol>
+      <div class="tip">
+        <strong>💡 Padrão de naming:</strong> edite o <code>renamer_config.ini</code> no TextEdit para mudar o padrão. Exemplo: <code>padrao = {PROJETO}_{CLIENTE}_{CENA}_{SEQ}</code>. O <code>{SEQ}</code> vira 001, 002, 003 automaticamente.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 Delivery Packager -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">📦</div>
+      <div class="tool-title">
+        <h3>03 — Delivery Packager</h3>
+        <p>Empacota os finals para entrega: renomeia + ZIP + checksum SHA-256</p>
+      </div>
+      <span class="tool-file">delivery_packager.py</span>
+    </div>
+    <div class="tool-body">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Rode: <code>python3 delivery_packager.py</code></span></li>
+        <li><span class="step-num">2</span><span>Preencha os campos no topo: <strong>Projeto</strong>, <strong>Cliente</strong>, <strong>Versão</strong> (ex: v02), <strong>Data</strong></span></li>
+        <li><span class="step-num">3</span><span>Clique <strong>Browse</strong> na pasta raiz do projeto e depois <strong>🔍 Buscar Finals</strong></span></li>
+        <li><span class="step-num">4</span><span>A lista mostra os arquivos finais encontrados. <strong>Clique para desmarcar</strong> o que não quer incluir</span></li>
+        <li><span class="step-num">5</span><span>Clique <strong>📦 Empacotar Entrega</strong> → cria pasta com arquivos renomeados + arquivo <code>.sha256</code> + ZIP</span></li>
+      </ol>
+      <div class="tip">
+        <strong>💡 O arquivo .sha256</strong> é a lista de checksums SHA-256 de integridade. Verificar no Terminal: <code>shasum -a 256 -c ARQUIVO_CHECKSUMS.sha256</code>. O cliente confirma que os arquivos chegaram íntegros.
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 Asset Inventory -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">📊</div>
+      <div class="tool-title">
+        <h3>04 — Asset Inventory</h3>
+        <p>Gera relatório HTML navegável de todos os assets do projeto</p>
+      </div>
+      <span class="tool-file">asset_inventory.py</span>
+    </div>
+    <div class="tool-body">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Rode: <code>python3 asset_inventory.py</code></span></li>
+        <li><span class="step-num">2</span><span>Digite o nome do projeto (opcional — aparece no relatório)</span></li>
+        <li><span class="step-num">3</span><span>Selecione a pasta do projeto clicando em <strong>…</strong></span></li>
+        <li><span class="step-num">4</span><span>Marque <strong>"Incluir subpastas"</strong> para varrer o projeto inteiro</span></li>
+        <li><span class="step-num">5</span><span>Clique <strong>📊 Gerar Inventário</strong> → abre automaticamente no Safari/Chrome com todos os arquivos, tipos, tamanhos e datas</span></li>
+      </ol>
+      <div class="tip">
+        <strong>💡 Quando usar:</strong> ao receber material de terceiros (fotógrafo, câmera, locação), ao fazer handoff entre departamentos, ou antes de arquivar o projeto.
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 Folder Watcher -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon">👁️</div>
+      <div class="tool-title">
+        <h3>05 — Folder Watcher</h3>
+        <p>Monitora uma pasta e classifica arquivos automaticamente por tipo</p>
+      </div>
+      <span class="tool-file">folder_watcher.py</span>
+    </div>
+    <div class="tool-body">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Rode: <code>python3 folder_watcher.py</code></span></li>
+        <li><span class="step-num">2</span><span>Selecione a pasta <strong>INBOX</strong> que quer monitorar (pode ser uma pasta de ingestão de cartão, Dropbox, etc.)</span></li>
+        <li><span class="step-num">3</span><span>Clique <strong>▶ Iniciar Monitoramento</strong> e <strong>deixe a janela aberta</strong></span></li>
+        <li><span class="step-num">4</span><span>Qualquer arquivo que cair na INBOX é movido para a subpasta certa: <code>VIDEO/</code>, <code>AUDIO/</code>, <code>IMAGENS/</code>, <code>RENDERS/</code>…</span></li>
+        <li><span class="step-num">5</span><span>O log mostra cada movimentação em tempo real. Para pausar, clique <strong>■ Parar</strong>.</span></li>
+      </ol>
+      <div class="tip">
+        <strong>💡 Novas extensões:</strong> abra o <code>watcher_config.ini</code> no TextEdit e adicione uma linha como <code>luts = .cube, .look → LUTS_COLOR</code>. Clique em <strong>↺ Recarregar Regras</strong> sem fechar a ferramenta.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Configs ─────────────────────────────────────────────────────────── -->
+<div class="config-section">
+  <h2>Arquivos de configuração</h2>
+  <div class="config-grid">
+    <div class="config-card">
+      <h4>config.ini</h4>
+      <p>Project Builder — tipos de projeto e estruturas de pasta</p>
+      <ul>
+        <li>Edite no TextEdit ou VS Code</li>
+        <li>Adicione novos tipos de projeto</li>
+        <li>Customize as pastas de cada tipo</li>
+        <li>Mude a pasta padrão de destino</li>
+      </ul>
+    </div>
+    <div class="config-card">
+      <h4>renamer_config.ini</h4>
+      <p>File Renamer — padrão de nomenclatura</p>
+      <ul>
+        <li>Tokens: {PROJETO} {CLIENTE} {CENA} {SEQ}…</li>
+        <li>Defina quantos dígitos no número sequencial</li>
+        <li>Filtre quais extensões serão renomeadas</li>
+        <li>Exemplo: <code>padrao = {PROJETO}_{SEQ}</code></li>
+      </ul>
+    </div>
+    <div class="config-card">
+      <h4>packager_config.ini</h4>
+      <p>Delivery Packager — onde buscar finals e como empacotar</p>
+      <ul>
+        <li>Liste as subpastas onde ficam os finals</li>
+        <li>Defina extensões consideradas "entregáveis"</li>
+        <li>Ativa/desativa ZIP e geração de SHA-256</li>
+      </ul>
+    </div>
+    <div class="config-card">
+      <h4>watcher_config.ini</h4>
+      <p>Folder Watcher — regras de classificação</p>
+      <ul>
+        <li>Formato: <code>extensões → PASTA_DESTINO</code></li>
+        <li>Adicione regras sem reiniciar (↺ Recarregar)</li>
+        <li>Defina o comportamento em caso de conflito</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ── Como rodar ──────────────────────────────────────────────────────── -->
+<div class="install-section">
+  <h2>Como rodar (modo Python)</h2>
+  <div class="code-block"><span class="comment"># 1. Instale o Python — duas opções:
+
+#    Via Homebrew (recomendado):
+</span><span class="cmd">brew install python@3.12</span><span class="comment">
+
+#    Ou baixe o instalador em python.org/downloads
+#    (versão macOS universal — funciona em Intel e Apple Silicon)
+
+# 2. Abra o Terminal na pasta da ferramenta:
+#    Opção A — arraste a pasta para o ícone do Terminal no Dock
+#    Opção B — clique com dois dedos na pasta → "Novo Terminal na Pasta"
+#    Opção C — no Terminal, use cd para navegar:
+</span><span class="cmd">cd ~/Downloads/studio_toolkit_mac</span><span class="comment">
+
+# 3. Rode a ferramenta desejada:</span>
+<span class="cmd">python3 project_builder.py</span>   <span class="comment"># 01 — cria estrutura de pastas</span>
+<span class="cmd">python3 file_renamer.py</span>       <span class="comment"># 02 — renomeia arquivos em lote</span>
+<span class="cmd">python3 delivery_packager.py</span>  <span class="comment"># 03 — empacota entrega</span>
+<span class="cmd">python3 asset_inventory.py</span>    <span class="comment"># 04 — gera relatório de assets</span>
+<span class="cmd">python3 folder_watcher.py</span>     <span class="comment"># 05 — monitora e classifica INBOX</span>
+
+<span class="comment"># Problema com tkinter? Instale:
+</span><span class="cmd">brew install python-tk@3.12</span></div>
+</div>
+
+<!-- ── Compilar para app macOS ────────────────────────────────────────── -->
+<div class="compile-section">
+  <h2>Compilar para app macOS — distribuir sem precisar do Python</h2>
+  <p class="subtitle">Gera um executável standalone. A equipe clica duas vezes, sem instalar nada.</p>
+
+  <div class="code-block"><span class="section"># PASSO 1 — Instalar o PyInstaller (uma vez só):</span>
+<span class="cmd">pip3 install pyinstaller</span>
+
+<span class="section"># PASSO 2 — Entrar na pasta de cada ferramenta e compilar:</span></div>
+
+  <div class="compile-grid">
+    <div class="compile-card">
+      <div class="tool-label">📁 01 — Project Builder</div>
+      <code>cd 01_project_builder
+pyinstaller --onefile --windowed \
+  --target-arch arm64 \
+  --name "ProjectBuilder" \
+  project_builder.py</code>
+    </div>
+    <div class="compile-card">
+      <div class="tool-label">✏️ 02 — File Renamer</div>
+      <code>cd 02_file_renamer
+pyinstaller --onefile --windowed \
+  --target-arch arm64 \
+  --name "FileRenamer" \
+  file_renamer.py</code>
+    </div>
+    <div class="compile-card">
+      <div class="tool-label">📦 03 — Delivery Packager</div>
+      <code>cd 03_delivery_packager
+pyinstaller --onefile --windowed \
+  --target-arch arm64 \
+  --name "DeliveryPackager" \
+  delivery_packager.py</code>
+    </div>
+    <div class="compile-card">
+      <div class="tool-label">📊 04 — Asset Inventory</div>
+      <code>cd 04_asset_inventory
+pyinstaller --onefile --windowed \
+  --target-arch arm64 \
+  --name "AssetInventory" \
+  asset_inventory.py</code>
+    </div>
+    <div class="compile-card">
+      <div class="tool-label">👁️ 05 — Folder Watcher</div>
+      <code>cd 05_folder_watcher
+pyinstaller --onefile --windowed \
+  --target-arch arm64 \
+  --name "FolderWatcher" \
+  folder_watcher.py</code>
+    </div>
+  </div>
+
+  <div class="compile-note">
+    <strong>✔ Onde fica o app?</strong> Dentro da pasta <code>dist/</code> de cada ferramenta. Ex: <code>01_project_builder/dist/ProjectBuilder</code><br><br>
+    <strong>✔ O que copiar para a equipe?</strong> Copie o <strong>app</strong> e o <strong>.ini</strong> juntos na mesma pasta. O .ini é o arquivo de configuração — sem ele a ferramenta cria um padrão automaticamente.<br><br>
+    <strong>✔ Intel ou Apple Silicon?</strong> Use <code>--target-arch arm64</code> para Macs com chip Apple (M1/M2/M3). Para Intel use <code>x86_64</code>. Para rodar nos dois: <code>universal2</code>.<br><br>
+    <strong>✔ Gatekeeper pode bloquear?</strong> Normal — apps compilados com PyInstaller não são assinados. Na primeira abertura: <em>System Settings → Privacy &amp; Security → Open Anyway</em>. Ou via Terminal: <code>xattr -d com.apple.quarantine dist/NomeDaFerramenta</code>
+  </div>
+</div>
+
+<!-- ── Segurança ───────────────────────────────────────────────────────── -->
+<div class="security-section">
+  <h2>Por que é seguro usar</h2>
+  <div class="security-grid">
+    <div class="sec-card">
+      <div class="sec-icon">🔌</div>
+      <h4>Zero conexão de rede</h4>
+      <p>Nenhuma ferramenta faz chamadas para a internet. Tudo opera localmente na máquina.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon">📁</div>
+      <h4>Acesso limitado</h4>
+      <p>Cada ferramenta só acessa a pasta que você seleciona. Nenhum arquivo sai do seu Mac.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon">📋</div>
+      <h4>Código auditável</h4>
+      <p>Todos os .py são arquivos de texto. Abra no VS Code ou TextEdit e leia linha a linha.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon">🔐</div>
+      <h4>SHA-256 para integridade</h4>
+      <p>Checksums SHA-256 — padrão da indústria, verificável nativamente no Terminal do macOS.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon">🚫</div>
+      <h4>Sem telemetria</h4>
+      <p>Não coleta dados de uso, não envia logs, não tem analytics de nenhum tipo.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon">📦</div>
+      <h4>Apenas stdlib Python</h4>
+      <p>Zero dependências de terceiros. Usa só bibliotecas que vêm com o Python padrão.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="left">Studio Toolkit v1.0 · macOS · chillibillis</span>
+  <span class="right">🔒 Auditado · 100% local · zero rede · zero coleta de dados · código verificável</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Config gerado automaticamente (cada pessoa tem o seu)
+config.ini
+renamer_config.ini
+packager_config.ini
+watcher_config.ini
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
